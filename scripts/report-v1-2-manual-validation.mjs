@@ -64,7 +64,9 @@ writeFileSync(reportPath, report);
 console.log(`Ariana ${version} manual validation status written to ${reportPath}`);
 console.log(`Manual validation status: ${status}`);
 console.log(`Remaining checkboxes: ${remaining.length}`);
+for (const item of remaining) console.log(`- [${item.section}] ${item.text}`);
 console.log(`Pending result blocks: ${pendingResultSections.length}`);
+for (const section of pendingResultSections) console.log(`- [${section}] result block is still pending`);
 
 if (strict && status !== 'READY') {
   throw new Error('Manual validation strict mode failed: validation is not complete.');
