@@ -1,0 +1,37 @@
+name: Ariana 1.2 Validation Evidence Status
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Candidate version
+        required: true
+        default: 1.2.0-rc.1
+
+permissions:
+  contents: read
+
+jobs:
+  validation-evidence-status:
+    name: Validation evidence status
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Create validation evidence status
+        run: node scripts/report-v1-2-validation-evidence.mjs
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+
+      - name: Upload validation evidence status
+        uses: actions/upload-artifact@v4
+        with:
+          name: ariana-${{ inputs.version }}-validation-evidence-status
+          path: release-manifests/*validation-evidence-status.md
+          if-no-files-found: error
