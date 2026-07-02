@@ -12,16 +12,23 @@ const validation = readFileSync(validationPath, 'utf8');
 
 mkdirSync(outDir, { recursive: true });
 
+const sections = parseSections(validation);
 const checkboxMatches = [...validation.matchAll(/- \[( |x|X)\] (.+)/g)].map(match => ({
   done: match[1].toLowerCase() === 'x',
-  text: match[2].trim()
+  text: match[2].trim(),
+  section: findSectionForOffset(sections, match.index ?? 0)
 }));
-const pendingBlocks = [...validation.matchAll(/```txt\npending\n```/g)].length;
+const pendingResultSections = sections
+  .filter(section => /```txt\npending\n```/.test(section.body))
+  .map(section => section.title);
 const completed = checkboxMatches.filter(item => item.done).length;
 const remaining = checkboxMatches.filter(item => !item.done);
-const status = remaining.length === 0 && pendingBlocks === 0 ? 'READY' : 'PENDING';
+const status = remaining.length === 0 && pendingResultSections.length === 0 ? 'READY' : 'PENDING';
 
-const rows = checkboxMatches.map(item => `| ${item.done ? 'PASS' : 'PENDING'} | ${item.text} |`);
+const rows = checkboxMatches.map(item => `| ${item.done ? 'PASS' : 'PENDING'} | ${item.section} | ${item.text} |`);
+const pendingRows = remaining.map(item => `| Checkbox | ${item.section} | ${item.text} |`);
+const pendingResultRows = pendingResultSections.map(section => `| Result block | ${section} | Replace \`pending\` with the actual result. |`);
+const blockerRows = [...pendingRows, ...pendingResultRows];
 
 const report = `# Ariana ${version} Manual Validation Status
 
@@ -34,12 +41,18 @@ Source: \`docs/releases/1.2.0-rc.1-manual-validation.md\`
 | Status | ${status} |
 | Completed checkboxes | ${completed} |
 | Remaining checkboxes | ${remaining.length} |
-| Pending result blocks | ${pendingBlocks} |
+| Pending result blocks | ${pendingResultSections.length} |
+
+## Blocking items
+
+| Type | Section | Action |
+| --- | --- | --- |
+${blockerRows.length === 0 ? '| None | None | No blocking item remains. |' : blockerRows.join('\n')}
 
 ## Checklist
 
-| Status | Item |
-| --- | --- |
+| Status | Section | Item |
+| --- | --- | --- |
 ${rows.join('\n')}
 
 ## Next action
@@ -50,7 +63,28 @@ ${status === 'READY' ? 'Manual validation is complete. Stable promotion guard ca
 writeFileSync(reportPath, report);
 console.log(`Ariana ${version} manual validation status written to ${reportPath}`);
 console.log(`Manual validation status: ${status}`);
+console.log(`Remaining checkboxes: ${remaining.length}`);
+console.log(`Pending result blocks: ${pendingResultSections.length}`);
 
 if (strict && status !== 'READY') {
   throw new Error('Manual validation strict mode failed: validation is not complete.');
+}
+
+function parseSections(markdown) {
+  const headingMatches = [...markdown.matchAll(/^## (.+)$/gm)];
+  return headingMatches.map((match, index) => {
+    const start = match.index ?? 0;
+    const next = headingMatches[index + 1];
+    const end = next?.index ?? markdown.length;
+    return {
+      title: match[1].trim(),
+      start,
+      end,
+      body: markdown.slice(start, end)
+    };
+  });
+}
+
+function findSectionForOffset(sections, offset) {
+  return sections.find(section => offset >= section.start && offset < section.end)?.title ?? 'Document';
 }
