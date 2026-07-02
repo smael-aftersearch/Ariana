@@ -1,0 +1,37 @@
+name: Ariana 1.2 Validation Dashboard
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Candidate version
+        required: true
+        default: 1.2.0-rc.1
+
+permissions:
+  contents: read
+
+jobs:
+  validation-dashboard:
+    name: Validation dashboard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Create validation dashboard
+        run: node scripts/create-v1-2-validation-dashboard.mjs
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+
+      - name: Upload validation dashboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: ariana-${{ inputs.version }}-validation-dashboard
+          path: release-manifests/*validation-dashboard.md
+          if-no-files-found: error
