@@ -1,0 +1,37 @@
+name: Ariana 1.2 Manual Validation Status
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Candidate version
+        required: true
+        default: 1.2.0-rc.1
+
+permissions:
+  contents: read
+
+jobs:
+  manual-validation-status:
+    name: Manual validation status
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Create manual validation status
+        run: node scripts/report-v1-2-manual-validation.mjs
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+
+      - name: Upload manual validation status
+        uses: actions/upload-artifact@v4
+        with:
+          name: ariana-${{ inputs.version }}-manual-validation-status
+          path: release-manifests/*manual-validation-status.md
+          if-no-files-found: error
