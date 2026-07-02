@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const tasks = readFileSync('docs/releases/1.2.0-version-tasks.md', 'utf8');
 const manualValidation = readFileSync('docs/releases/1.2.0-rc.1-manual-validation.md', 'utf8');
+const validationEvidence = readFileSync('docs/releases/1.2.0-rc.1-validation-evidence.md', 'utf8');
 const stablePlan = readFileSync('docs/releases/1.2.0-stable-promotion-plan.md', 'utf8');
 const stableChecklist = readFileSync('docs/releases/1.2.0-stable-checklist.md', 'utf8');
 const stableGuard = readFileSync('scripts/check-v1-2-stable-promotion-guard.mjs', 'utf8');
@@ -19,6 +20,11 @@ const checks = [
   ['manual route outlet route', '/route-outlet', manualValidation],
   ['manual npm next release', 'RELEASE_NEXT', manualValidation],
   ['manual registry verification', 'Ariana 1.2 Verify NPM Release', manualValidation],
+  ['validation evidence local gates', 'Local release gates', validationEvidence],
+  ['validation evidence candidate workflow', 'Candidate workflow', validationEvidence],
+  ['validation evidence ui animate', 'UI evidence: /animate', validationEvidence],
+  ['validation evidence ui route outlet', 'UI evidence: /route-outlet', validationEvidence],
+  ['validation evidence stable decision', 'Stable promotion decision', validationEvidence],
   ['stable entry criteria', 'Entry criteria', stablePlan],
   ['stable version change', '1.2.0-rc.1` to `1.2.0', stablePlan],
   ['stable latest tag', 'npm `latest`', stablePlan],
@@ -32,6 +38,8 @@ const checks = [
   ['stable guard strict manual validation', 'MANUAL_VALIDATION_STRICT', stableGuard],
   ['stable guard success message', 'stable promotion guard passed', stableGuard],
   ['manual status reporter summary', 'Manual Validation Status', manualStatus],
+  ['manual status reporter blocking items', 'Blocking items', manualStatus],
+  ['manual status reporter pending sections', 'pendingResultSections', manualStatus],
   ['manual status reporter strict mode', 'MANUAL_VALIDATION_STRICT', manualStatus],
   ['manual status reporter output', 'manual-validation-status.md', manualStatus],
   ['manual status workflow dispatch', 'workflow_dispatch', manualStatusWorkflow],
