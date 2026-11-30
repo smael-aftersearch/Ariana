@@ -34,6 +34,30 @@ Ariana 1.2 builds on the 1.1 Performance & Security release with SCSS/Sass style
 
 ---
 
+## Roadmap & release dashboard
+
+**Current milestone: 1.2.0 release candidate → validated npm `next` → 1.2.0 stable.**  
+Evidence snapshot: 2026-11-30, source commit [`2179cf4`](https://github.com/smael-aftersearch/Ariana/commit/2179cf46eb83b84fc4a99b248ba8ba376a3e9d2f). This is a dated snapshot, not a live readiness guarantee. The CI badge above reflects subsequent runs.
+
+| Area | Status |
+| --- | --- |
+| Core, signals, DI, lifecycle | Implemented; unit and lifecycle checks passed |
+| Compiler, templates, Vite | Implemented; compiler checks and Vite fixture passed; packed install blocked |
+| Forms and query/cache | Implemented; unit tests passed |
+| Router and route transitions | Implemented; production benchmark needs investigation |
+| SCSS/Sass and template animations | Implemented; manual browser validation pending |
+| Rendering, static pages and islands | Base helpers implemented; production SSR/hydration not established |
+| Project starter | Implemented as a starter; version alignment and generated-app verification pending |
+| Build and unit tests | [107 passed, 0 failed; build passed](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083078) |
+| Package installation | Blocked: [prerelease peer dependency conflict](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083078) |
+| Performance evidence | Blocked: [framework comparison](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083011); [router benchmark (PR snapshot)](https://github.com/smael-aftersearch/Ariana/actions/runs/46426566778) |
+| Documentation website | [Deployment succeeded](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083154) |
+| Stable release | Not ready; release gates, manual validation and registry evidence outstanding |
+
+**Next:** fix package install compatibility, restore reproducible benchmarks, verify the starter, run release/security gates and browser validation, then verify the RC on npm `next` before stable promotion.
+
+[Full roadmap](docs/ROADMAP.md) · [Production tracker and task IDs](docs/PRODUCTION_TRACKER.md) · [1.2 version tasks](docs/releases/1.2.0-version-tasks.md) · [Validation evidence](docs/releases/1.2.0-rc.1-validation-evidence.md)
+
 ## Documentation
 
 Start here:

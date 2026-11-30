@@ -1,5 +1,7 @@
 # Ariana Roadmap After 0.4.1
 
+> Historical planning baseline. For the 1.2 source line and reconciliation of all ten phases, see the [current roadmap](ROADMAP.md) and [production tracker](PRODUCTION_TRACKER.md). The status and version targets below are preserved as originally recorded, not current readiness claims.
+
 Ariana 0.4.1 is the first public npm release line under the official `@ariana-framework` scope.
 
 This document defines what must happen next to turn Ariana from an early published framework into a serious, usable frontend framework.

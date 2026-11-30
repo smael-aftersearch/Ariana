@@ -2,6 +2,11 @@
 
 ## Start here
 
+- [Current roadmap and ten-phase reconciliation](ROADMAP.md)
+- [Production tracker and release blockers](PRODUCTION_TRACKER.md)
+- [1.2 version tasks](releases/1.2.0-version-tasks.md)
+- [1.2 validation evidence](releases/1.2.0-rc.1-validation-evidence.md)
+- [Stable promotion plan](releases/1.2.0-stable-promotion-plan.md)
 - `docs/ARIANA_V1_GUIDE.md` — complete Ariana 1.0 user guide covering install, templates, forms, router, query, rendering, Vite plugin, diagnostics, type checking, release gates, and troubleshooting.
 - `docs/PERFORMANCE_V1.md` — Ariana 1.0 performance position, current smoke benchmark results, cross-framework comparison plan, Angular/React/Vue/Svelte/Solid benchmark matrix, strengths, weaknesses, and measurement rules.
 - `README.md` — public project overview and quick start.
