@@ -1,5 +1,7 @@
 # Ariana Feature Gap Roadmap
 
+> Current reconciliation (2026-11-30): SCSS/Sass transforms, class-based animation generation, route transition metadata and router outlet code exist in the 1.2 RC. Manual validation and release gates remain pending. Style encapsulation is still proposed; the current component metadata does not expose the proposed option. The 1.3 router-outlet entry below refers to further maturity, not initial implementation. Future versions are proposals, not delivery commitments. See the [current roadmap](ROADMAP.md) and [production tracker](PRODUCTION_TRACKER.md).
+
 This roadmap tracks capabilities commonly used in Angular, React and modern enterprise frontend applications that Ariana should support without compromising performance or security.
 
 ## Principles

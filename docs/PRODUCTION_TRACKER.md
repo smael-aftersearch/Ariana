@@ -1,5 +1,49 @@
 # Ariana Production Tracker
 
+## Active milestone — 1.2.0-rc.1
+
+Reviewed: 2026-11-30. Evidence commit: [`2179cf4`](https://github.com/smael-aftersearch/Ariana/commit/2179cf46eb83b84fc4a99b248ba8ba376a3e9d2f). This is the current task tracker; the original 0.4.x/0.5.0 batches are preserved below as historical records. Source implementation, passing validation, and publication are distinct states.
+
+**Release decision: BLOCKED.** Build and unit tests passed; package installation and benchmark failures remain. Do not publish to npm `next` until RC release checks pass and approval is obtained; do not promote to `latest` until the [stable promotion plan](releases/1.2.0-stable-promotion-plan.md) is satisfied.
+
+### Verified completed work at the evidence commit
+
+| ID | Work | Evidence |
+| --- | --- | --- |
+| ARI-120-001 | TypeScript build, 107 unit tests, including three shell rendering regressions | [Main CI](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083078) |
+| ARI-120-002 | API/runtime/compiler/template/Vite documentation checks; runtime lifecycle and Vite options smoke | [Main CI](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083078) |
+| ARI-120-003 | Candidate tarball generation and inspection | [Main CI](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083078); successful steps only, not proof of installability |
+| ARI-120-004 | Vite fixture and benchmark smoke | [Vite Fixture](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083036), [Benchmark Smoke](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083146) |
+| ARI-120-005 | Updated public docs and documentation site deploy | [Deployment](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083154) |
+
+### Active backlog
+
+| ID | Priority | State | Task / acceptance evidence |
+| --- | --- | --- | --- |
+| ARI-120-010 | P0 | Blocked | Fix packed Vite plugin compiler peer range rejecting `1.2.0-rc.1` (source peer range `>=0.4.1`). Preserve intended stable compatibility; inspect staged manifests; clean tarball install without force/legacy peer flags. [CI](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083078) |
+| ARI-120-011 | P0 | Blocked | Repair Solid.js comparison import using supported exports and preserve equivalent browser reactivity semantics. Re-run comparison and record versions/methodology. [Benchmark](https://github.com/smael-aftersearch/Ariana/actions/runs/46428083011) |
+| ARI-120-012 | P0 | Blocked | Reproduce router production benchmark (PR median 597.518 us vs 25 us), profile route matching, compare base/head and control runner variance. Pass gate or document reviewed measurement correction; do not silently relax threshold. [Run](https://github.com/smael-aftersearch/Ariana/actions/runs/46426566778) |
+| ARI-120-013 | P0 | Pending | Align starter CLI version selection (currently `^0.5.0`) with intended stable/RC distribution; verify generated manifest, compile and external install. |
+| ARI-120-014 | P0 | Pending | Re-run `smoke:create-ariana`, `smoke:generated-app` and coverage after install blocker is fixed; all must pass. |
+| ARI-120-015 | P0 | Pending | Run full `npm run release:gates:v1.2` and `npm run security:audit`; record actual dependency audit coverage (including any lockfile skip) and review compiler/rendering/supply-chain risks. |
+| ARI-120-016 | P0 | Pending | Validate `/animate` and `/route-outlet` with the manual checklist, including mount/unmount, enter/leave, cleanup and accessibility observations; attach evidence. |
+| ARI-120-017 | P0 | Pending | Run RC candidate workflow and npm dry run with `next`; inspect manifests, checksums and tarballs; record run links. |
+| ARI-120-018 | P1 | Pending | With approval, create GitHub draft release and publish validated RC to npm `next`; verify registry and clean external install. Do not reuse old verification. |
+| ARI-120-019 | P1 | Pending | Collect feedback and resolve blocking defects; record stable promotion decision. |
+| ARI-120-020 | P1 | Pending | Rebuild/version stable 1.2.0, verify all release gates and artifacts, then publish only after approval; follow stable promotion plan. |
+| ARI-120-021 | P2 | Pending | Reconcile changelog, documentation and package version metadata at the next coherent release; document contributor onboarding and compatibility. |
+| ARI-120-022 | P2 | Planned | Refine 1.3+ feature scope (routing/async UX, enterprise runtime, SSR/hydration) only after 1.2 stabilization. |
+
+### Operating rule
+
+A task moves to verified only when its acceptance evidence is linked to the relevant commit or artifact. A workflow/script existing in the tree does not mean its checks passed. Keep the [README dashboard](../README.md#roadmap--release-dashboard), [roadmap](ROADMAP.md), [version task list](releases/1.2.0-version-tasks.md) and [evidence log](releases/1.2.0-rc.1-validation-evidence.md) aligned when a milestone changes. Never disable a release check merely to make the dashboard green.
+
+---
+
+## Historical tracker — 0.4.x to 0.5.0
+
+The following is retained for provenance. Its pending statuses and milestone targets are historical, not the active 1.2 backlog.
+
 This is the central tracker for post-publish production work.
 
 ## Release policy
