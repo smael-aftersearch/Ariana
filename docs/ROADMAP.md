@@ -1,5 +1,21 @@
 # Ariana Roadmap
 
+## Current maintenance priorities — 1.2 release line
+
+The source tree is at `1.2.0-rc.1`. This is a proposed maintenance plan, not a claim that its checks have passed or that the candidate is published. The historical v1–v4 architecture roadmap follows below.
+
+| Priority | Work | Completion evidence |
+| --- | --- | --- |
+| P0 | Complete the 1.2 RC release gates and manual animation/router-outlet validation | Recorded results in the [RC evidence log](releases/1.2.0-rc.1-validation-evidence.md) |
+| P0 | Review compiler-generated output, rendering and package supply-chain risks; add regression coverage for confirmed issues | Reviewed fixes, tests, security audit and tarball inspection |
+| P1 | Verify candidate npm installation and dependency compatibility before stable promotion | Registry verification and external install smoke, following the [promotion plan](releases/1.2.0-stable-promotion-plan.md) |
+| P1 | Keep README, security policy and contribution docs aligned with source and released versions | Working links, documented commands and accurate version labels |
+| P2 | Improve contributor onboarding, issue triage and repeatable benchmark evidence | Reproducible examples and documented benchmark conditions |
+
+Stable promotion is gated by the [release plan](releases/1.2.0-stable-promotion-plan.md). Future work is subject to maintainer review; adoption and performance claims require evidence.
+
+## Historical architecture milestones
+
 This roadmap is intentionally staged. Ariana should not try to become Angular, Solid, Svelte, Qwik, Next, and Astro at the same time in v1.
 
 The right path is:

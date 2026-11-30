@@ -14,7 +14,8 @@ export type IslandActivationResult = {
 export function renderToString(body: string, options: RenderToStringOptions = {}): string {
   const title = escapeHtml(options.title ?? 'Ariana App');
   const shell = options.shell ?? '<!doctype html><html><head><title>{{title}}</title></head><body><div id="app">{{body}}</div></body></html>';
-  return shell.replace('{{title}}', title).replace('{{body}}', body);
+  // Substitute template slots in one pass; inserted values are literal and never reprocessed.
+  return shell.replace(/\{\{(?:title|body)\}\}/g, placeholder => placeholder === '{{title}}' ? title : body);
 }
 
 export function defineIsland<Props>(id: string, component: string, props?: Props): IslandDefinition<Props> {

@@ -14,6 +14,26 @@ test('rendering: renderToString injects title and body', () => {
   assert(html.includes('Hello &lt;Ariana&gt;'));
 });
 
+test('rendering: replacement syntax is preserved literally', () => {
+  const shell = '<title>{{title}}</title><main>{{body}}</main>';
+  const body = "<p>$$ $& $` $'</p>";
+  equal(renderToString(body, { shell, title: "Price $$ $& $` $'" }),
+    "<title>Price $$ $&amp; $` $&#39;</title><main><p>$$ $& $` $'</p></main>");
+});
+
+test('rendering: inserted placeholder text is not interpreted as a shell slot', () => {
+  const shell = '<title>{{title}}</title><main>{{body}}</main>';
+  const body = '<p>{{title}} {{body}}</p>';
+  equal(renderToString(body, { shell, title: '{{body}}' }),
+    '<title>{{body}}</title><main><p>{{title}} {{body}}</p></main>');
+});
+
+test('rendering: repeated shell slots are replaced in the original template', () => {
+  const shell = '<title>{{title}}</title><h1>{{title}}</h1><main>{{body}}</main>';
+  equal(renderToString('<p>Body</p>', { shell, title: 'Ariana' }),
+    '<title>Ariana</title><h1>Ariana</h1><main><p>Body</p></main>');
+});
+
 test('rendering: island manifest and placeholder are generated safely', () => {
   const island = defineIsland('counter', 'CounterIsland', { count: 1 });
   const placeholder = renderIslandPlaceholder(island);

@@ -1,5 +1,9 @@
 # Ariana Framework
 
+[![CI](https://github.com/smael-aftersearch/Ariana/actions/workflows/ci.yml/badge.svg)](https://github.com/smael-aftersearch/Ariana/actions/workflows/ci.yml)
+[![npm core version](https://img.shields.io/npm/v/@ariana-framework/core)](https://www.npmjs.com/package/@ariana-framework/core)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Ariana** is a TypeScript-first, class-based frontend framework for building structured UI applications with signal-based reactivity, compiler-assisted templates, explicit rendering paths, typed forms, router/query packages, Vite integration, and release gates.
 
 Ariana keeps the disciplined class-based developer experience many Angular developers like, while removing framework layers that are not needed in a new runtime:
@@ -19,14 +23,14 @@ In Ariana, every component is independent by design. Because there is no module 
 ## Status
 
 ```txt
-Ariana 1.1.0
-Status: Performance & Security release candidate
+Ariana 1.2.0-rc.1 (source tree)
+Status: Release candidate; validation and publication are separate gates
 NPM scope: @ariana-framework
 Release line: core runtime, compiler, router, forms, query, rendering, Vite plugin
 Publish path: guarded GitHub Actions workflow
 ```
 
-Ariana 1.1 focuses on release confidence: performance work, contract tests, compiled rendering, package security review, tarball inspection, GitHub Actions publishing, and a professional admin-panel example based on the previous ITSurge Admin Pro design.
+Ariana 1.2 builds on the 1.1 Performance & Security release with SCSS/Sass styleUrl support, compiler-assisted enter/leave animations, router transitions, and a router outlet demo. The source-tree version is not a claim that the release candidate has been published or validated. See the [1.1 GitHub release](https://github.com/smael-aftersearch/Ariana/releases/tag/v1.1.0-performance-security) and [1.2 validation evidence](docs/releases/1.2.0-rc.1-validation-evidence.md) for release status.
 
 ---
 
@@ -34,6 +38,11 @@ Ariana 1.1 focuses on release confidence: performance work, contract tests, comp
 
 Start here:
 
+- [Ariana 1.2 RC Release Notes](docs/releases/1.2.0-rc.1.md)
+- [Ariana 1.2 Stable Promotion Plan](docs/releases/1.2.0-stable-promotion-plan.md)
+- [Maintenance Roadmap](docs/ROADMAP.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
 - [Ariana 1.1 Release Notes](docs/RELEASE_NOTES_V1_1.md)
 - [Ariana 1.1 Release Readiness](docs/RELEASE_READINESS_V1.md)
 - [Ariana 1.1 Security Review](docs/SECURITY_REVIEW_V1.md)
@@ -299,16 +308,16 @@ npm run security:audit
 Full release gate:
 
 ```bash
-npm run release:gates:v1.1
+npm run release:gates:v1.2
 ```
 
 Release-ready dry run:
 
 ```bash
-npm run release:ready:v1.1
+npm run release:ready:v1.2
 ```
 
-Ariana 1.1 release gates include:
+Ariana release gates include:
 
 - full package build
 - unit tests
@@ -340,6 +349,7 @@ packages/forms         forms package
 packages/query         query/cache package
 packages/rendering     rendering and island helpers
 packages/vite-plugin   Vite integration
+packages/create-ariana project starter CLI (workspace)
 examples/counter-app   counter demo application
 examples/admin-panel   Ariana admin panel demo
 benchmarks/            benchmark suites
@@ -360,6 +370,10 @@ npm run security:audit
 ```
 
 ---
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development checks and pull request expectations, and [SECURITY.md](SECURITY.md) for responsible vulnerability reporting. The [maintenance roadmap](docs/ROADMAP.md) identifies current release, security, and contributor priorities. Do not report sensitive vulnerability details in public issues.
 
 ## License
 
